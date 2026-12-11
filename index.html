@@ -10,6 +10,14 @@
 <link rel="icon" href="img/favicon-48-light.png" type="image/png" sizes="48x48" media="(prefers-color-scheme: light)">
 <link rel="icon" href="img/favicon-48-dark.png" type="image/png" sizes="48x48" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
+<script>
+  (function () {
+    var l = 'es';
+    try { l = localStorage.getItem('portfolio-lang'); } catch (e) {}
+    if (l !== 'es' && l !== 'en') l = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    document.documentElement.lang = l;
+  })();
+</script>
 <style>
   :root {
     --bg: #fbfaf7;
@@ -65,15 +73,31 @@
   .contact { display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
   .contact a { display: flex; align-items: center; gap: 8px; align-self: flex-start; }
   .contact svg { flex: none; }
+  .contact .loc { display: flex; align-items: center; gap: 8px; color: var(--muted); margin-bottom: 4px; }
+
+
+  /* Idioma */
+  html[lang="es"] body [lang="en"], html[lang="en"] body [lang="es"] { display: none !important; }
+  .lang { display: inline-flex; gap: 4px; padding: 3px; margin: 0 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .lang button {
+    display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 0.86rem; cursor: pointer;
+    background: transparent; color: var(--muted); border: 0; border-radius: 7px; padding: 5px 12px;
+  }
+  .lang button:hover { color: var(--text); }
+  .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+  .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .flag { border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); flex: none; }
 
   /* Contenido */
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
   .filters button {
+    display: inline-flex; align-items: center; gap: 7px;
     font: inherit; font-size: 0.88rem; cursor: pointer;
     background: transparent; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px; padding: 3px 14px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 12px;
   }
   .filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .filters button svg { flex: none; }
   .filters button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .year {
@@ -159,9 +183,11 @@
 
   <aside>
     <h1>Nicolás Vrancovich</h1>
-    <img class="foto" src="img/foto.jpg" alt="Retrato de Nicolás Vrancovich" width="260" height="260">
-    <p class="bio">Estudiante avanzado de la Licenciatura en Ciencia de Datos de la UNSAM, con un perfil orientado al desarrollo de productos de datos que ayuden a las personas a aprender, decidir y descubrir.</p>
-    <nav class="contact" aria-label="Contacto">
+    <img class="foto" src="img/foto.jpg" alt="Retrato de Nicolás Vrancovich" data-en-alt="Portrait of Nicolás Vrancovich" width="260" height="260">
+    <p class="bio" lang="es">Estudiante avanzado de la Licenciatura en Ciencia de Datos de la UNSAM, con un perfil orientado al desarrollo de productos de datos que ayuden a las personas a aprender, decidir y descubrir.</p>
+    <p class="bio" lang="en">Advanced student in the Data Science degree at UNSAM, with a profile focused on building data products that help people learn, decide and discover.</p>
+    <nav class="contact" aria-label="Contacto" data-en-aria="Contact">
+      <span class="loc"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Buenos Aires, Argentina</span>
       <a href="https://linkedin.com/in/nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
       <a href="https://github.com/nvranco"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
       <a href="https://medium.com/@nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795"/></svg>Medium</a>
@@ -170,145 +196,172 @@
   </aside>
 
   <main>
-    <div class="filters" role="group" aria-label="Filtrar por tipo">
-      <button type="button" data-filter="all" aria-pressed="true">Todo</button>
-      <button type="button" data-filter="proyecto" aria-pressed="false">Proyectos</button>
-      <button type="button" data-filter="docencia" aria-pressed="false">Docencia</button>
-      <button type="button" data-filter="articulo" aria-pressed="false">Artículos</button>
+    <div class="lang" role="group" aria-label="Idioma" data-en-aria="Language">
+      <button type="button" data-lang="es" aria-pressed="true"><svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><rect width="24" height="16" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.8" fill="#f6b40e"/></svg><span>Español</span></button>
+      <button type="button" data-lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="0.000" width="24" height="1.231" fill="#b22234"/><rect y="2.462" width="24" height="1.231" fill="#b22234"/><rect y="4.923" width="24" height="1.231" fill="#b22234"/><rect y="7.385" width="24" height="1.231" fill="#b22234"/><rect y="9.846" width="24" height="1.231" fill="#b22234"/><rect y="12.308" width="24" height="1.231" fill="#b22234"/><rect y="14.769" width="24" height="1.231" fill="#b22234"/><rect width="10.4" height="8.615" fill="#3c3b6e"/><circle cx="1.4" cy="1.3" r=".5" fill="#fff"/><circle cx="3.8" cy="1.3" r=".5" fill="#fff"/><circle cx="6.2" cy="1.3" r=".5" fill="#fff"/><circle cx="8.6" cy="1.3" r=".5" fill="#fff"/><circle cx="1.4" cy="3.6" r=".5" fill="#fff"/><circle cx="3.8" cy="3.6" r=".5" fill="#fff"/><circle cx="6.2" cy="3.6" r=".5" fill="#fff"/><circle cx="8.6" cy="3.6" r=".5" fill="#fff"/><circle cx="1.4" cy="5.9" r=".5" fill="#fff"/><circle cx="3.8" cy="5.9" r=".5" fill="#fff"/><circle cx="6.2" cy="5.9" r=".5" fill="#fff"/><circle cx="8.6" cy="5.9" r=".5" fill="#fff"/></svg><span>English</span></button>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filtrar por tipo" data-en-aria="Filter by type">
+      <button type="button" data-filter="all" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span lang="es">Todo</span><span lang="en">All</span></button>
+      <button type="button" data-filter="proyecto" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span lang="es">Proyectos</span><span lang="en">Projects</span></button>
+      <button type="button" data-filter="docencia" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span lang="es">Docencia</span><span lang="en">Teaching</span></button>
+      <button type="button" data-filter="articulo" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span lang="es">Artículos</span><span lang="en">Articles</span></button>
     </div>
 
     <div class="year">2026</div>
 
     <article data-type="proyecto">
-      <div class="meta"><span>Proyecto</span><span>2026</span></div>
-      <h2>Intervalo</h2>
-      <p>Desarrollé y difundí una aplicación para memorizar conceptos y fórmulas matemáticas que tuvo más de 3.000 usuarios y 100.000 ejercicios resueltos hasta la fecha en Argentina y Uruguay.</p>
-      <p>Construí un sistema de rating que estima la habilidad del usuario y la dificultad del contenido, logrando junto a otras características del producto una experiencia de aprendizaje dinámica y única.</p>
-      <p>Corrí experimentos A/B y recolecté feedback sobre las distintas etapas de uso del producto y prioricé las features a desarrollar que efectivamente mejoraron las métricas de activación, retención y experiencia.</p>
+      <div class="meta"><span lang="es">Proyecto</span><span lang="en">Project</span><span>2026</span></div>
+      <h2 lang="es">Intervalo</h2>
+      <h2 lang="en">Intervalo</h2>
+      <p lang="es">Desarrollé y difundí una aplicación para memorizar conceptos y fórmulas matemáticas que tuvo más de 3.000 usuarios y 100.000 ejercicios resueltos hasta la fecha en Argentina y Uruguay.</p>
+      <p lang="en">I built and promoted an app for memorizing math concepts and formulas that has had more than 3,000 users and 100,000 exercises solved to date in Argentina and Uruguay.</p>
+      <p lang="es">Construí un sistema de rating que estima la habilidad del usuario y la dificultad del contenido, logrando junto a otras características del producto una experiencia de aprendizaje dinámica y única.</p>
+      <p lang="en">I built a rating system that estimates user ability and content difficulty, which together with other product features delivers a dynamic and unique learning experience.</p>
+      <p lang="es">Corrí experimentos A/B y recolecté feedback sobre las distintas etapas de uso del producto y prioricé las features a desarrollar que efectivamente mejoraron las métricas de activación, retención y experiencia.</p>
+      <p lang="en">I ran A/B experiments and gathered feedback on the different stages of product use, and prioritized the features to build that actually improved activation, retention and experience metrics.</p>
       <div class="links">
-        <a href="https://www.intervalo.xyz/derivadas">Aplicación</a>
-        <a href="https://github.com/intervalo-ed/intervalo">Código</a>
+        <a href="https://www.intervalo.xyz/derivadas"><span lang="es">Aplicación</span><span lang="en">Application</span></a>
+        <a href="https://github.com/intervalo-ed/intervalo"><span lang="es">Código</span><span lang="en">Code</span></a>
       </div>
-      <div class="carousel carousel--phone" role="region" aria-label="Capturas de Intervalo (deslizá para ver más)" tabindex="0">
-        <img src="img/intervalo-1-ejercicio.png" width="380" height="640" loading="lazy" alt="Ejercicio de Intervalo: derivada de x al cuadrado, con el teclado matemático en pantalla">
-        <img src="img/intervalo-2-correcto.png" width="380" height="640" loading="lazy" alt="Respuesta correcta a un ejercicio de derivadas, con los puntos ganados y el botón para ver la explicación">
-        <img src="img/intervalo-3-universidades.png" width="380" height="640" loading="lazy" alt="Ranking de universidades de Intervalo, con cantidad de estudiantes y ejercicios resueltos por cada una">
-        <img src="img/intervalo-4-estudiantes.png" width="380" height="640" loading="lazy" alt="Ranking de estudiantes de Intervalo, ordenado por puntos y con la universidad de cada uno">
-        <img src="img/intervalo-5-paises.png" width="380" height="640" loading="lazy" alt="Ranking de países de Intervalo: Argentina, Uruguay, Chile y Paraguay">
-        <img src="img/intervalo-6-repasar.png" width="380" height="640" loading="lazy" alt="Pantalla Repasar de Intervalo: multiplicador de XP, ítems desbloqueados y pendientes, y temas de funciones">
-        <img src="img/intervalo-7-ranking.png" width="380" height="640" loading="lazy" alt="Pantalla Ranking de Intervalo con estudiantes ordenados por puntos">
-        <img src="img/intervalo-8-grafico.png" width="380" height="640" loading="lazy" alt="Ejercicio con gráfico de una función logarítmica: se pregunta si es creciente o decreciente">
-        <img src="img/intervalo-9-explicacion.png" width="380" height="640" loading="lazy" alt="Respuesta correcta del ejercicio de la función logarítmica, con su explicación">
+      <div class="carousel carousel--phone" role="region" aria-label="Capturas de Intervalo (deslizá para ver más)" data-en-aria="Intervalo screenshots (swipe for more)" tabindex="0">
+        <img src="img/intervalo-1-ejercicio.png" width="380" height="640" loading="lazy" alt="Ejercicio de Intervalo: derivada de x al cuadrado, con el teclado matemático en pantalla" data-en-alt="Intervalo exercise: derivative of x squared, with the math keyboard on screen">
+        <img src="img/intervalo-2-correcto.png" width="380" height="640" loading="lazy" alt="Respuesta correcta a un ejercicio de derivadas, con los puntos ganados y el botón para ver la explicación" data-en-alt="Correct answer to a derivatives exercise, showing the points earned and the button to see the explanation">
+        <img src="img/intervalo-3-universidades.png" width="380" height="640" loading="lazy" alt="Ranking de universidades de Intervalo, con cantidad de estudiantes y ejercicios resueltos por cada una" data-en-alt="Intervalo university ranking, with the number of students and exercises solved for each one">
+        <img src="img/intervalo-4-estudiantes.png" width="380" height="640" loading="lazy" alt="Ranking de estudiantes de Intervalo, ordenado por puntos y con la universidad de cada uno" data-en-alt="Intervalo student ranking, sorted by points and showing each student's university">
+        <img src="img/intervalo-5-paises.png" width="380" height="640" loading="lazy" alt="Ranking de países de Intervalo: Argentina, Uruguay, Chile y Paraguay" data-en-alt="Intervalo country ranking: Argentina, Uruguay, Chile and Paraguay">
+        <img src="img/intervalo-6-repasar.png" width="380" height="640" loading="lazy" alt="Pantalla Repasar de Intervalo: multiplicador de XP, ítems desbloqueados y pendientes, y temas de funciones" data-en-alt="Intervalo Review screen: XP multiplier, unlocked and pending items, and function topics">
+        <img src="img/intervalo-7-ranking.png" width="380" height="640" loading="lazy" alt="Pantalla Ranking de Intervalo con estudiantes ordenados por puntos" data-en-alt="Intervalo Ranking screen with students sorted by points">
+        <img src="img/intervalo-8-grafico.png" width="380" height="640" loading="lazy" alt="Ejercicio con gráfico de una función logarítmica: se pregunta si es creciente o decreciente" data-en-alt="Exercise with a graph of a logarithmic function: asks whether it is increasing or decreasing">
+        <img src="img/intervalo-9-explicacion.png" width="380" height="640" loading="lazy" alt="Respuesta correcta del ejercicio de la función logarítmica, con su explicación" data-en-alt="Correct answer to the logarithmic function exercise, with its explanation">
       </div>
     </article>
 
     <article data-type="proyecto">
-      <div class="meta"><span>Proyecto</span><span>2026</span></div>
-      <h2>Funes</h2>
-      <p>Desarrollé un sistema de recomendación que combina múltiples técnicas de ciencia de datos para proponer libros dentro del catálogo de una librería o biblioteca, a partir de una conversación corta con el lector.</p>
-      <p>Implementé una feature para digitalizar el stock de librerías de segunda mano a partir de fotos de estanterías mediante IA, que habilita la creación de catálogos digitales que los libreros pueden compartir en redes sociales.</p>
-      <p>Diseñé un recomendador conversacional basado en RAG que traduce las respuestas del lector a embeddings para encontrar los libros más afines del catálogo, y utiliza un modelo de lenguaje para generar preguntas profundas y redactar la recomendación.</p>
-      <p>Realicé un piloto con más de 300 estudiantes de la UBA, en el que el 68 % de las conversaciones terminó en una recomendación en unos 2 minutos y el 83 % de las valoradas aceptó al menos un libro.</p>
+      <div class="meta"><span lang="es">Proyecto</span><span lang="en">Project</span><span>2026</span></div>
+      <h2 lang="es">Funes</h2>
+      <h2 lang="en">Funes</h2>
+      <p lang="es">Desarrollé un sistema de recomendación que combina múltiples técnicas de ciencia de datos para proponer libros dentro del catálogo de una librería o biblioteca, a partir de una conversación corta con el lector.</p>
+      <p lang="en">I developed a recommendation system that combines multiple data science techniques to suggest books from the catalog of a bookstore or library, based on a short conversation with the reader.</p>
+      <p lang="es">Implementé una feature para digitalizar el stock de librerías de segunda mano a partir de fotos de estanterías mediante IA, que habilita la creación de catálogos digitales que los libreros pueden compartir en redes sociales.</p>
+      <p lang="en">I implemented a feature that digitizes the stock of second-hand bookstores from photos of their shelves using AI, enabling digital catalogs that booksellers can share on social media.</p>
+      <p lang="es">Diseñé un recomendador conversacional basado en RAG que traduce las respuestas del lector a embeddings para encontrar los libros más afines del catálogo, y utiliza un modelo de lenguaje para generar preguntas profundas y redactar la recomendación.</p>
+      <p lang="en">I designed a RAG-based conversational recommender that turns the reader's answers into embeddings to find the closest matches in the catalog, and uses a language model to generate probing questions and write the recommendation.</p>
+      <p lang="es">Realicé un piloto con más de 300 estudiantes de la UBA, en el que el 68 % de las conversaciones terminó en una recomendación en unos 2 minutos y el 83 % de las valoradas aceptó al menos un libro.</p>
+      <p lang="en">I ran a pilot with more than 300 UBA students, in which 68% of conversations ended in a recommendation in about 2 minutes and 83% of those rated accepted at least one book.</p>
       <div class="links">
         <a href="https://funes.store">Demo</a>
-        <a href="https://github.com/nvranco/funes">Código</a>
+        <a href="https://github.com/nvranco/funes"><span lang="es">Código</span><span lang="en">Code</span></a>
       </div>
-      <div class="carousel carousel--phone" role="region" aria-label="Capturas de Funes (deslizá para ver más)" tabindex="0">
-        <img src="img/funes-1-panel.png" width="390" height="752" loading="lazy" alt="Panel de administración de Funes: resumen de libros y catálogos publicados, visitas y libros recomendados, y menús para gestionar inventario y recomendaciones">
-        <img src="img/funes-2-catalogo.png" width="390" height="752" loading="lazy" alt="Catálogo digital de la librería en Funes, con búsqueda por título o autor y filtros por categoría, y un botón para consultar cada libro por WhatsApp">
-        <img src="img/funes-3-bienvenida.png" width="390" height="752" loading="lazy" alt="Pantalla de bienvenida de Funes: el asistente se presenta y propone comenzar la conversación">
-        <img src="img/funes-4-conversacion.png" width="390" height="752" loading="lazy" alt="Conversación en Funes: preguntas sobre qué busca el lector y qué nivel de desafío y longitud prefiere">
-        <img src="img/funes-5-recomendacion.png" width="390" height="752" loading="lazy" alt="Recomendación de Funes: Agua viva, de Clarice Lispector, con una reseña breve y tres botones para valorarla">
+      <div class="carousel carousel--phone" role="region" aria-label="Capturas de Funes (deslizá para ver más)" data-en-aria="Funes screenshots (swipe for more)" tabindex="0">
+        <img src="img/funes-1-panel.png" width="390" height="752" loading="lazy" alt="Panel de administración de Funes: resumen de libros y catálogos publicados, visitas y libros recomendados, y menús para gestionar inventario y recomendaciones" data-en-alt="Funes admin panel: summary of published books and catalogs, visits and recommended books, and menus to manage inventory and recommendations">
+        <img src="img/funes-2-catalogo.png" width="390" height="752" loading="lazy" alt="Catálogo digital de la librería en Funes, con búsqueda por título o autor y filtros por categoría, y un botón para consultar cada libro por WhatsApp" data-en-alt="A bookstore's digital catalog in Funes, with search by title or author and category filters, and a button to ask about each book on WhatsApp">
+        <img src="img/funes-3-bienvenida.png" width="390" height="752" loading="lazy" alt="Pantalla de bienvenida de Funes: el asistente se presenta y propone comenzar la conversación" data-en-alt="Funes welcome screen: the assistant introduces itself and suggests starting the conversation">
+        <img src="img/funes-4-conversacion.png" width="390" height="752" loading="lazy" alt="Conversación en Funes: preguntas sobre qué busca el lector y qué nivel de desafío y longitud prefiere" data-en-alt="Conversation in Funes: questions about what the reader is looking for and what level of challenge and length they prefer">
+        <img src="img/funes-5-recomendacion.png" width="390" height="752" loading="lazy" alt="Recomendación de Funes: Agua viva, de Clarice Lispector, con una reseña breve y tres botones para valorarla" data-en-alt="Funes recommendation: Agua viva, by Clarice Lispector, with a short review and three buttons to rate it">
       </div>
     </article>
 
     <article data-type="proyecto">
-      <div class="meta"><span>Proyecto</span><span>2026</span></div>
-      <h2>MotoSystem</h2>
-      <p>Diseñé y lancé MotoSystem, durante el curso <a href="https://turno-noche.slatv.live/">Turno Noche</a> de SLA TV, un sistema para talleres de motos de Argentina: cada moto se registra por su patente, cada trabajo queda guardado con fecha y fotos, y el cliente recibe su historial y el aviso de su próximo service por WhatsApp.</p>
-      <p>Relevé alrededor de 850 talleres y diseñé la estrategia de crecimiento: ofrecerles gratis una página web personalizada, con su logo, dirección y botón de WhatsApp, que funciona como puerta de entrada al sistema.</p>
-      <p>Construí el producto de punta a punta: aplicación web, backoffice con CRM, analítica y despliegue con dominio propio.</p>
-      <p>Puse el foco en la experiencia de usuario: pensé cada pantalla para un mecánico con poco tiempo, de modo que registrar un trabajo lleve pocos toques y el cliente entienda su historial sin explicaciones.</p>
+      <div class="meta"><span lang="es">Proyecto</span><span lang="en">Project</span><span>2026</span></div>
+      <h2 lang="es">MotoSystem</h2>
+      <h2 lang="en">MotoSystem</h2>
+      <p lang="es">Diseñé y lancé MotoSystem, durante el curso <a href="https://turno-noche.slatv.live/">Turno Noche</a> de SLA TV, un sistema para talleres de motos de Argentina: cada moto se registra por su patente, cada trabajo queda guardado con fecha y fotos, y el cliente recibe su historial y el aviso de su próximo service por WhatsApp.</p>
+      <p lang="en">I designed and launched MotoSystem, during SLA TV's <a href="https://turno-noche.slatv.live/">Turno Noche</a> course, a system for motorcycle workshops in Argentina: each motorcycle is registered by its license plate, each job is saved with its date and photos, and the customer receives their history and a reminder of their next service on WhatsApp.</p>
+      <p lang="es">Relevé alrededor de 850 talleres y diseñé la estrategia de crecimiento: ofrecerles gratis una página web personalizada, con su logo, dirección y botón de WhatsApp, que funciona como puerta de entrada al sistema.</p>
+      <p lang="en">I surveyed around 850 workshops and designed the growth strategy: offering them a free personalized website, with their logo, address and WhatsApp button, that works as the entry point to the system.</p>
+      <p lang="es">Construí el producto de punta a punta: aplicación web, backoffice con CRM, analítica y despliegue con dominio propio.</p>
+      <p lang="en">I built the product end to end: web app, back office with CRM, analytics and deployment on a custom domain.</p>
+      <p lang="es">Puse el foco en la experiencia de usuario: pensé cada pantalla para un mecánico con poco tiempo, de modo que registrar un trabajo lleve pocos toques y el cliente entienda su historial sin explicaciones.</p>
+      <p lang="en">I focused on user experience: I designed each screen for a mechanic short on time, so that logging a job takes few taps and the customer understands their history without explanation.</p>
       <div class="links">
         <a href="https://motosystem.ar">Demo</a>
       </div>
-      <div class="carousel carousel--phone" role="region" aria-label="Capturas de MotoSystem (deslizá para ver más)" tabindex="0">
-        <img src="img/motosystem-1-motos.png" width="390" height="767" loading="lazy" alt="Lista de motos del taller en MotoSystem, cada una con su foto, su cliente, su patente y su último trabajo">
-        <img src="img/motosystem-2-trabajo.png" width="390" height="767" loading="lazy" alt="Un trabajo en MotoSystem con su título, fechas de ingreso y finalizado, kilometraje y próximo service">
-        <img src="img/motosystem-3-historial.png" width="390" height="767" loading="lazy" alt="Historial de una moto visto por su dueño, con foto, botón para descargar el PDF y los trabajos en orden">
-        <img src="img/motosystem-4-pagina.png" width="390" height="767" loading="lazy" alt="Página pública de un taller con su logo, dirección, horarios y botones Mi moto y Escribinos">
+      <div class="carousel carousel--phone" role="region" aria-label="Capturas de MotoSystem (deslizá para ver más)" data-en-aria="MotoSystem screenshots (swipe for more)" tabindex="0">
+        <img src="img/motosystem-1-motos.png" width="390" height="767" loading="lazy" alt="Lista de motos del taller en MotoSystem, cada una con su foto, su cliente, su patente y su último trabajo" data-en-alt="List of the workshop's motorcycles in MotoSystem, each with its photo, customer, license plate and latest job">
+        <img src="img/motosystem-2-trabajo.png" width="390" height="767" loading="lazy" alt="Un trabajo en MotoSystem con su título, fechas de ingreso y finalizado, kilometraje y próximo service" data-en-alt="A job in MotoSystem with its title, check-in and completion dates, mileage and next service">
+        <img src="img/motosystem-3-historial.png" width="390" height="767" loading="lazy" alt="Historial de una moto visto por su dueño, con foto, botón para descargar el PDF y los trabajos en orden" data-en-alt="A motorcycle's history as seen by its owner, with photo, a button to download the PDF and the jobs in order">
+        <img src="img/motosystem-4-pagina.png" width="390" height="767" loading="lazy" alt="Página pública de un taller con su logo, dirección, horarios y botones Mi moto y Escribinos" data-en-alt="A workshop's public page with its logo, address, opening hours and the My motorcycle and Write to us buttons">
       </div>
     </article>
 
     <article data-type="docencia">
-      <div class="meta"><span>Docencia</span><span>2026</span></div>
-      <h2>Instructor en IanSaura.com</h2>
-      <p>Dicté, junto a ex compañeros de Accenture, un bootcamp remoto de ocho clases para formar analistas de datos, cubriendo el recorrido completo del dato a partir de un proyecto integrador basado en un caso de negocio.</p>
+      <div class="meta"><span lang="es">Docencia</span><span lang="en">Teaching</span><span>2026</span></div>
+      <h2 lang="es">Instructor en IanSaura.com</h2>
+      <h2 lang="en">Instructor at IanSaura.com</h2>
+      <p lang="es">Dicté, junto a ex compañeros de Accenture, un bootcamp remoto de ocho clases para formar analistas de datos, cubriendo el recorrido completo del dato a partir de un proyecto integrador basado en un caso de negocio.</p>
+      <p lang="en">Together with former Accenture colleagues, I taught an eight-class remote bootcamp to train data analysts, covering the full data journey through a capstone project based on a business case.</p>
       <div class="links">
-        <a href="https://app.notion.com/p/bootcamp-data-analytics-iansaura/Bootcamp-Data-Analytics-Fundamentals-357b0b5544c880e7ad8fc30832a49daa">Contenido del curso</a>
+        <a href="https://app.notion.com/p/bootcamp-data-analytics-iansaura/Bootcamp-Data-Analytics-Fundamentals-357b0b5544c880e7ad8fc30832a49daa"><span lang="es">Contenido del curso</span><span lang="en">Course content</span></a>
       </div>
-      <div class="carousel carousel--wide" role="region" aria-label="Capturas del bootcamp (deslizá para ver más)" tabindex="0">
-        <img src="img/bootcamp-1-pipeline.jpg" width="680" height="320" loading="lazy" alt="Diapositiva del bootcamp: el pipeline completo, de Jira a n8n, BigQuery, Data Studio y alertas en n8n">
-        <img src="img/bootcamp-2-clase.jpg" width="1102" height="625" loading="lazy" alt="Videollamada de una clase del bootcamp, con una pantalla compartida y los participantes en cámara">
+      <div class="carousel carousel--wide" role="region" aria-label="Capturas del bootcamp (deslizá para ver más)" data-en-aria="Bootcamp screenshots (swipe for more)" tabindex="0">
+        <img src="img/bootcamp-1-pipeline.jpg" width="680" height="320" loading="lazy" alt="Diapositiva del bootcamp: el pipeline completo, de Jira a n8n, BigQuery, Data Studio y alertas en n8n" data-en-alt="Bootcamp slide: the full pipeline, from Jira to n8n, BigQuery, Data Studio and alerts in n8n">
+        <img src="img/bootcamp-2-clase.jpg" width="1102" height="625" loading="lazy" alt="Videollamada de una clase del bootcamp, con una pantalla compartida y los participantes en cámara" data-en-alt="Video call of a bootcamp class, with a shared screen and participants on camera">
       </div>
     </article>
 
     <article data-type="docencia">
-      <div class="meta"><span>Docencia</span><span>2026</span></div>
-      <h2>Adscripto en Análisis Matemático II, UNSAM</h2>
-      <p>Compartí recursos y dicté clases en conjunto con los docentes de la materia Análisis Matemático II de mi carrera facilitando y motivando la interpretación de conceptos abstractos de la materia a través de aplicaciones de los mismos en ciencia de datos.</p>
-      <div class="carousel carousel--wide" role="region" aria-label="Material de la cátedra (deslizá para ver más)" tabindex="0">
-        <img src="img/catedra-1-funciones-de-costo.png" width="1200" height="675" loading="lazy" alt="Diapositiva sobre funciones de costo en aprendizaje supervisado: los parámetros del modelo y la función de costo como distancia entre estimaciones y realidad">
-        <img src="img/catedra-2-descenso-por-gradiente.png" width="1200" height="675" loading="lazy" alt="Diapositiva del algoritmo de ajuste del modelo: descenso por gradiente sobre la función de costo, con un gráfico que converge al mínimo">
-        <img src="img/catedra-3-entrenar-modelo.png" width="1200" height="675" loading="lazy" alt="Diapositiva de cierre: entrenar un modelo es minimizar su función de costo, y para eso se usa descenso por gradiente">
-        <img src="img/catedra-4-dialogo-socratico.png" width="1200" height="675" loading="lazy" alt="Diapositiva del diálogo socrático como protocolo entre estudiante y tutor, con un ejemplo sobre curvas de nivel">
-        <img src="img/catedra-5-conversaciones-gema.png" width="1200" height="675" loading="lazy" alt="Diapositiva con dos conversaciones del prototipo de tutor: una de teoría sobre redes neuronales y otra de práctica sobre dominios">
-        <img src="img/catedra-6-esquema-prototipo.png" width="1200" height="675" loading="lazy" alt="Esquema del prototipo de tutor de la Unidad 3: instrucciones, conocimiento y diálogo socrático con el estudiante, y links a materiales">
+      <div class="meta"><span lang="es">Docencia</span><span lang="en">Teaching</span><span>2026</span></div>
+      <h2 lang="es">Adscripto en Análisis Matemático II, UNSAM</h2>
+      <h2 lang="en">Teaching Assistant in Mathematical Analysis II, UNSAM</h2>
+      <p lang="es">Compartí recursos y dicté clases en conjunto con los docentes de la materia Análisis Matemático II de mi carrera facilitando y motivando la interpretación de conceptos abstractos de la materia a través de aplicaciones de los mismos en ciencia de datos.</p>
+      <p lang="en">I shared resources and taught classes together with the faculty of Mathematical Analysis II in my degree, making it easier and more motivating to grasp the course's abstract concepts through their applications in data science.</p>
+      <div class="carousel carousel--wide" role="region" aria-label="Material de la cátedra (deslizá para ver más)" data-en-aria="Course material (swipe for more)" tabindex="0">
+        <img src="img/catedra-1-funciones-de-costo.png" width="1200" height="675" loading="lazy" alt="Diapositiva sobre funciones de costo en aprendizaje supervisado: los parámetros del modelo y la función de costo como distancia entre estimaciones y realidad" data-en-alt="Slide on cost functions in supervised learning: the model parameters and the cost function as the distance between estimates and reality">
+        <img src="img/catedra-2-descenso-por-gradiente.png" width="1200" height="675" loading="lazy" alt="Diapositiva del algoritmo de ajuste del modelo: descenso por gradiente sobre la función de costo, con un gráfico que converge al mínimo" data-en-alt="Slide on the model-fitting algorithm: gradient descent on the cost function, with a chart converging to the minimum">
+        <img src="img/catedra-3-entrenar-modelo.png" width="1200" height="675" loading="lazy" alt="Diapositiva de cierre: entrenar un modelo es minimizar su función de costo, y para eso se usa descenso por gradiente" data-en-alt="Closing slide: training a model means minimizing its cost function, which is done with gradient descent">
+        <img src="img/catedra-4-dialogo-socratico.png" width="1200" height="675" loading="lazy" alt="Diapositiva del diálogo socrático como protocolo entre estudiante y tutor, con un ejemplo sobre curvas de nivel" data-en-alt="Slide on the Socratic dialogue as a protocol between student and tutor, with an example on level curves">
+        <img src="img/catedra-5-conversaciones-gema.png" width="1200" height="675" loading="lazy" alt="Diapositiva con dos conversaciones del prototipo de tutor: una de teoría sobre redes neuronales y otra de práctica sobre dominios" data-en-alt="Slide with two conversations from the tutor prototype: a theory one on neural networks and a practice one on domains">
+        <img src="img/catedra-6-esquema-prototipo.png" width="1200" height="675" loading="lazy" alt="Esquema del prototipo de tutor de la Unidad 3: instrucciones, conocimiento y diálogo socrático con el estudiante, y links a materiales" data-en-alt="Diagram of the Unit 3 tutor prototype: instructions, knowledge and Socratic dialogue with the student, and links to materials">
       </div>
     </article>
 
     <div class="year">2025</div>
 
     <article data-type="articulo">
-      <div class="meta"><span>Artículo</span><span>2025</span></div>
-      <h2>Distribución Normal y Media Maratón</h2>
-      <p>Recopilé y normalicé los resultados de todas las ediciones de la Media Maratón de Buenos Aires desde 2022 y publiqué las 86.000 filas como dataset abierto en Kaggle. Con esos datos analicé las edades y los tiempos de casi 25.000 corredores y verifiqué que los tiempos siguen una distribución normal, con poca variación entre grupos de edad.</p>
+      <div class="meta"><span lang="es">Artículo</span><span lang="en">Article</span><span>2025</span></div>
+      <h2 lang="es">Distribución Normal y Media Maratón</h2>
+      <h2 lang="en">Normal Distribution and the Half Marathon</h2>
+      <p lang="es">Recopilé y normalicé los resultados de todas las ediciones de la Media Maratón de Buenos Aires desde 2022 y publiqué las 86.000 filas como dataset abierto en Kaggle. Con esos datos analicé las edades y los tiempos de casi 25.000 corredores y verifiqué que los tiempos siguen una distribución normal, con poca variación entre grupos de edad.</p>
+      <p lang="en">I collected and normalized the results of every edition of the Buenos Aires Half Marathon since 2022 and published the 86,000 rows as an open dataset on Kaggle. With that data I analyzed the ages and finishing times of almost 25,000 runners and verified that times follow a normal distribution, with little variation between age groups.</p>
       <div class="links">
-        <a href="https://medium.com/@nvrancovich/distribuci%C3%B3n-normal-y-media-marat%C3%B3n-d106dd7d8b28">Leer en Medium</a>
-        <a href="https://www.kaggle.com/datasets/nicolsvrancovich/buenos-aires-half-marathon-21k-results-20222025">Dataset en Kaggle</a>
+        <a href="https://medium.com/@nvrancovich/distribuci%C3%B3n-normal-y-media-marat%C3%B3n-d106dd7d8b28"><span lang="es">Leer en Medium</span><span lang="en">Read on Medium</span></a>
+        <a href="https://www.kaggle.com/datasets/nicolsvrancovich/buenos-aires-half-marathon-21k-results-20222025"><span lang="es">Dataset en Kaggle</span><span lang="en">Dataset on Kaggle</span></a>
       </div>
-      <div class="carousel carousel--wide" role="region" aria-label="Capturas del artículo (deslizá para ver más)" tabindex="0">
-        <img src="img/maraton-1-distribucion.png" width="800" height="492" loading="lazy" alt="Histograma de corredores por tiempo de finalización en la Media Maratón de Buenos Aires 2025, con forma de campana de Gauss centrada cerca de las 2 horas">
-        <img src="img/maraton-2-corredores.jpg" width="800" height="600" loading="lazy" alt="Miles de corredores con remera verde en la largada de la Media Maratón de Buenos Aires">
-        <img src="img/maraton-3-comparacion.png" width="800" height="457" loading="lazy" alt="Gráfico de barras con el tiempo más rápido (00:58), el promedio (02:05) y el más lento (03:43) de la edición 2025">
-        <img src="img/maraton-4-edades.png" width="800" height="457" loading="lazy" alt="Diagramas de caja de los tiempos de finalización por grupo de edad en 2025: la mediana sube de forma leve con la edad">
+      <div class="carousel carousel--wide" role="region" aria-label="Capturas del artículo (deslizá para ver más)" data-en-aria="Article screenshots (swipe for more)" tabindex="0">
+        <img src="img/maraton-1-distribucion.png" width="800" height="492" loading="lazy" alt="Histograma de corredores por tiempo de finalización en la Media Maratón de Buenos Aires 2025, con forma de campana de Gauss centrada cerca de las 2 horas" data-en-alt="Histogram of runners by finishing time at the 2025 Buenos Aires Half Marathon, bell-shaped and centered near 2 hours">
+        <img src="img/maraton-2-corredores.jpg" width="800" height="600" loading="lazy" alt="Miles de corredores con remera verde en la largada de la Media Maratón de Buenos Aires" data-en-alt="Thousands of runners in green shirts at the start of the Buenos Aires Half Marathon">
+        <img src="img/maraton-3-comparacion.png" width="800" height="457" loading="lazy" alt="Gráfico de barras con el tiempo más rápido (00:58), el promedio (02:05) y el más lento (03:43) de la edición 2025" data-en-alt="Bar chart with the fastest time (00:58), the average (02:05) and the slowest (03:43) of the 2025 edition">
+        <img src="img/maraton-4-edades.png" width="800" height="457" loading="lazy" alt="Diagramas de caja de los tiempos de finalización por grupo de edad en 2025: la mediana sube de forma leve con la edad" data-en-alt="Box plots of finishing times by age group in 2025: the median rises slightly with age">
       </div>
     </article>
 
     <div class="year">2022</div>
 
     <article data-type="articulo">
-      <div class="meta"><span>Artículo</span><span>2022</span></div>
-      <h2>Ciencia de Datos y tu Casa: San Martín</h2>
-      <p>Extraje mediante scraping más de 8.100 publicaciones de propiedades en venta del partido de General San Martín y las utilicé para analizar la distribución de precios mediante mapas.</p>
+      <div class="meta"><span lang="es">Artículo</span><span lang="en">Article</span><span>2022</span></div>
+      <h2 lang="es">Ciencia de Datos y tu Casa: San Martín</h2>
+      <h2 lang="en">Data Science and Your Home: San Martín</h2>
+      <p lang="es">Extraje mediante scraping más de 8.100 publicaciones de propiedades en venta del partido de General San Martín y las utilicé para analizar la distribución de precios mediante mapas.</p>
+      <p lang="en">I scraped more than 8,100 property-for-sale listings in the General San Martín district and used them to analyze price distribution through maps.</p>
       <div class="links">
-        <a href="https://medium.com/@nvrancovich/ciencia-de-datos-y-tu-casa-san-mart%C3%ADn-c74d3fcf621b">Leer en Medium</a>
+        <a href="https://medium.com/@nvrancovich/ciencia-de-datos-y-tu-casa-san-mart%C3%ADn-c74d3fcf621b"><span lang="es">Leer en Medium</span><span lang="en">Read on Medium</span></a>
       </div>
-      <div class="carousel carousel--wide" role="region" aria-label="Capturas del artículo (deslizá para ver más)" tabindex="0">
-        <img src="img/san-martin-1-precio-m2.png" width="533" height="388" loading="lazy" alt="Mapa por barrios del partido de General San Martín con el precio promedio por metro cuadrado en dólares">
-        <img src="img/san-martin-2-cartel.jpg" width="640" height="480" loading="lazy" alt="Cartel de bienvenida al partido de General San Martín sobre una avenida">
-        <img src="img/san-martin-3-superficie.png" width="537" height="389" loading="lazy" alt="Mapa por barrios del partido de General San Martín con la superficie promedio de las propiedades en metros cuadrados">
-        <img src="img/san-martin-4-precio.png" width="537" height="390" loading="lazy" alt="Mapa por barrios del partido de General San Martín con el precio promedio de las propiedades en dólares">
+      <div class="carousel carousel--wide" role="region" aria-label="Capturas del artículo (deslizá para ver más)" data-en-aria="Article screenshots (swipe for more)" tabindex="0">
+        <img src="img/san-martin-1-precio-m2.png" width="533" height="388" loading="lazy" alt="Mapa por barrios del partido de General San Martín con el precio promedio por metro cuadrado en dólares" data-en-alt="Neighborhood map of General San Martín district with the average price per square meter in dollars">
+        <img src="img/san-martin-2-cartel.jpg" width="640" height="480" loading="lazy" alt="Cartel de bienvenida al partido de General San Martín sobre una avenida" data-en-alt="Welcome sign to General San Martín district over an avenue">
+        <img src="img/san-martin-3-superficie.png" width="537" height="389" loading="lazy" alt="Mapa por barrios del partido de General San Martín con la superficie promedio de las propiedades en metros cuadrados" data-en-alt="Neighborhood map of General San Martín district with the average property size in square meters">
+        <img src="img/san-martin-4-precio.png" width="537" height="390" loading="lazy" alt="Mapa por barrios del partido de General San Martín con el precio promedio de las propiedades en dólares" data-en-alt="Neighborhood map of General San Martín district with the average property price in dollars">
       </div>
     </article>
   </main>
 
 </div>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" hidden>
-  <button type="button" class="lb-btn lb-close" aria-label="Cerrar"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  <button type="button" class="lb-btn lb-prev" aria-label="Imagen anterior"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagen ampliada" data-en-aria="Enlarged image" hidden>
+  <button type="button" class="lb-btn lb-close" aria-label="Cerrar" data-en-aria="Close"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="Imagen anterior" data-en-aria="Previous image"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
   <img alt="">
-  <button type="button" class="lb-btn lb-next" aria-label="Imagen siguiente"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button type="button" class="lb-btn lb-next" aria-label="Imagen siguiente" data-en-aria="Next image"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
   <div class="lb-count" aria-live="polite"></div>
 </div>
 
@@ -349,7 +402,7 @@
       function mk(cls, label, icon) {
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'car-btn ' + cls;
-        b.setAttribute('aria-label', label); b.innerHTML = icon;
+        b.setAttribute('aria-label', label); b.setAttribute('data-en-aria', cls === 'prev' ? 'Previous image' : 'Next image'); b.innerHTML = icon;
         wrap.appendChild(b); return b;
       }
       var prev = mk('prev', 'Imagen anterior', ICON_L);
@@ -413,6 +466,30 @@
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === 'ArrowRight') go(1);
     });
+  })();
+
+  (function () {
+    var root = document.documentElement;
+    var meta = document.querySelector('meta[name="description"]');
+    var DESC = { es: meta.getAttribute('content'), en: 'Portfolio of Nicolás Vrancovich: data science projects, teaching and articles.' };
+    var btns = document.querySelectorAll('.lang button');
+    function swap(sel, attr, lang) {
+      document.querySelectorAll(sel).forEach(function (el) {
+        var es = 'data-es-' + attr.replace('aria-label', 'aria');
+        if (!el.hasAttribute(es)) el.setAttribute(es, el.getAttribute(attr));
+        el.setAttribute(attr, el.getAttribute(lang === 'en' ? 'data-en-' + attr.replace('aria-label', 'aria') : es));
+      });
+    }
+    function set(lang, save) {
+      root.lang = lang;
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+      meta.setAttribute('content', DESC[lang]);
+      swap('[data-en-alt]', 'alt', lang);
+      swap('[data-en-aria]', 'aria-label', lang);
+      if (save) { try { localStorage.setItem('portfolio-lang', lang); } catch (e) {} }
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.lang, true); }); });
+    set(root.lang === 'en' ? 'en' : 'es', false);
   })();
 </script>
 </body>
