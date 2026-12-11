@@ -103,7 +103,7 @@
   .lang button:hover { color: var(--text); }
   .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
   .lang button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .prefs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 20px; }
+  .prefs { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 8px auto; }
   .theme {
     display: inline-flex; align-items: center; justify-content: center; width: 40px; padding: 0; cursor: pointer;
     color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
@@ -118,16 +118,17 @@
   .flag { border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18); flex: none; }
 
   /* Contenido */
+  .topbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .filters { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
   .filters .pill {
-    position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 999px; background: var(--text);
+    position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; border-radius: 10px; background: var(--text);
     transition: transform .38s cubic-bezier(.3,.8,.3,1), width .38s cubic-bezier(.3,.8,.3,1);
   }
   .filters button {
     display: inline-flex; align-items: center; gap: 7px;
     font: inherit; font-size: 0.88rem; cursor: pointer;
     background: transparent; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px 4px 12px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 4px 14px 4px 12px;
     position: relative; z-index: 1; transition: color .25s, border-color .25s;
   }
   .filters button:hover { color: var(--text); border-color: var(--muted); }
@@ -286,22 +287,24 @@
       <a href="https://medium.com/@nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795"/></svg>Medium</a>
       <a href="mailto:nvrancovich@gmail.com"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>nvrancovich@gmail.com</a>
     </nav>
-    <div class="prefs">
-      <div class="lang" role="group" aria-label="Idioma" data-en-aria="Language">
-        <button type="button" data-lang="es" aria-pressed="true"><svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><rect width="24" height="16" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.8" fill="#f6b40e"/></svg><span>Español</span></button>
-        <button type="button" data-lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="0.000" width="24" height="1.231" fill="#b22234"/><rect y="2.462" width="24" height="1.231" fill="#b22234"/><rect y="4.923" width="24" height="1.231" fill="#b22234"/><rect y="7.385" width="24" height="1.231" fill="#b22234"/><rect y="9.846" width="24" height="1.231" fill="#b22234"/><rect y="12.308" width="24" height="1.231" fill="#b22234"/><rect y="14.769" width="24" height="1.231" fill="#b22234"/><rect width="10.4" height="8.615" fill="#3c3b6e"/><circle cx="1.4" cy="1.3" r=".5" fill="#fff"/><circle cx="3.8" cy="1.3" r=".5" fill="#fff"/><circle cx="6.2" cy="1.3" r=".5" fill="#fff"/><circle cx="8.6" cy="1.3" r=".5" fill="#fff"/><circle cx="1.4" cy="3.6" r=".5" fill="#fff"/><circle cx="3.8" cy="3.6" r=".5" fill="#fff"/><circle cx="6.2" cy="3.6" r=".5" fill="#fff"/><circle cx="8.6" cy="3.6" r=".5" fill="#fff"/><circle cx="1.4" cy="5.9" r=".5" fill="#fff"/><circle cx="3.8" cy="5.9" r=".5" fill="#fff"/><circle cx="6.2" cy="5.9" r=".5" fill="#fff"/><circle cx="8.6" cy="5.9" r=".5" fill="#fff"/></svg><span>English</span></button>
-      </div>
-      <button type="button" class="theme" aria-label="Cambiar tema" data-en-aria="Toggle theme" aria-pressed="false"><svg class="ic-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ic-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-    </div>
   </aside>
 
   <main>
     <div class="tl" aria-hidden="true"><i></i></div>
-    <div class="filters" role="group" aria-label="Filtrar por tipo" data-en-aria="Filter by type">
-      <button type="button" data-filter="all" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span lang="es">Todo</span><span lang="en">All</span></button>
-      <button type="button" data-filter="proyecto" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span lang="es">Proyectos</span><span lang="en">Projects</span></button>
-      <button type="button" data-filter="docencia" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span lang="es">Docencia</span><span lang="en">Teaching</span></button>
-      <button type="button" data-filter="articulo" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span lang="es">Artículos</span><span lang="en">Articles</span></button>
+    <div class="topbar">
+      <div class="filters" role="group" aria-label="Filtrar por tipo" data-en-aria="Filter by type">
+        <button type="button" data-filter="all" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span lang="es">Todo</span><span lang="en">All</span></button>
+        <button type="button" data-filter="proyecto" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span lang="es">Proyectos</span><span lang="en">Projects</span></button>
+        <button type="button" data-filter="docencia" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span lang="es">Docencia</span><span lang="en">Teaching</span></button>
+        <button type="button" data-filter="articulo" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span lang="es">Artículos</span><span lang="en">Articles</span></button>
+      </div>
+      <div class="prefs">
+        <div class="lang" role="group" aria-label="Idioma" data-en-aria="Language">
+          <button type="button" data-lang="es" aria-pressed="true"><svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><rect width="24" height="16" fill="#74acdf"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><circle cx="12" cy="8" r="1.8" fill="#f6b40e"/></svg><span>Español</span></button>
+          <button type="button" data-lang="en" aria-pressed="false"><svg class="flag" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="0.000" width="24" height="1.231" fill="#b22234"/><rect y="2.462" width="24" height="1.231" fill="#b22234"/><rect y="4.923" width="24" height="1.231" fill="#b22234"/><rect y="7.385" width="24" height="1.231" fill="#b22234"/><rect y="9.846" width="24" height="1.231" fill="#b22234"/><rect y="12.308" width="24" height="1.231" fill="#b22234"/><rect y="14.769" width="24" height="1.231" fill="#b22234"/><rect width="10.4" height="8.615" fill="#3c3b6e"/><circle cx="1.4" cy="1.3" r=".5" fill="#fff"/><circle cx="3.8" cy="1.3" r=".5" fill="#fff"/><circle cx="6.2" cy="1.3" r=".5" fill="#fff"/><circle cx="8.6" cy="1.3" r=".5" fill="#fff"/><circle cx="1.4" cy="3.6" r=".5" fill="#fff"/><circle cx="3.8" cy="3.6" r=".5" fill="#fff"/><circle cx="6.2" cy="3.6" r=".5" fill="#fff"/><circle cx="8.6" cy="3.6" r=".5" fill="#fff"/><circle cx="1.4" cy="5.9" r=".5" fill="#fff"/><circle cx="3.8" cy="5.9" r=".5" fill="#fff"/><circle cx="6.2" cy="5.9" r=".5" fill="#fff"/><circle cx="8.6" cy="5.9" r=".5" fill="#fff"/></svg><span>English</span></button>
+        </div>
+        <button type="button" class="theme" aria-label="Cambiar tema" data-en-aria="Toggle theme" aria-pressed="false"><svg class="ic-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ic-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+      </div>
     </div>
 
     <div class="year reveal">2026</div>
