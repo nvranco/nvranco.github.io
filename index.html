@@ -82,7 +82,24 @@
     display: block; width: 100%; max-width: 260px; aspect-ratio: 1 / 1; object-fit: cover;
     border-radius: 6px; margin-bottom: 16px; background: var(--ph-bg);
   }
-  aside .bio { margin: 0 0 16px; font-size: 0.92rem; color: var(--muted); }
+  aside .bio { margin: 0 0 12px; font-size: 0.92rem; color: var(--muted); }
+  aside .bio.lead { color: inherit; font-weight: 600; }
+  .books { list-style: none; padding: 0; margin: 0 0 16px; max-width: 260px; }
+  .contact { margin-bottom: 20px; }
+  .jobs { list-style: none; padding: 0; margin: 0 0 16px; max-width: 260px; }
+  .jobs li { position: relative; display: flex; gap: 10px; padding-bottom: 16px; }
+  .jobs li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 36px; bottom: 4px; width: 2px; background: var(--line); }
+  .jobs li > img { flex: none; width: 32px; height: 32px; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
+  .jobs p { margin: 0; font-size: 0.82rem; line-height: 1.35; }
+  .jobs .org { font-size: 0.9rem; font-weight: 600; }
+  .jobs .client { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+  .jobs .client img { width: 16px; height: 16px; border-radius: 3px; background: #fff; }
+  .jobs .job { margin-top: 4px; }
+  .jobs .when { color: var(--muted); font-size: 0.76rem; }
+  .books { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
+  .books a { display: block; }
+  .books img { display: block; width: 100%; height: auto; aspect-ratio: .68; object-fit: cover; border-radius: 3px; border: 1px solid var(--line); transition: transform .2s ease; }
+  .books img:hover { transform: translateY(-3px) scale(1.06); }
   .contact { display: flex; flex-direction: column; gap: 4px; font-size: 0.92rem; }
   .contact a { display: flex; align-items: center; gap: 8px; align-self: flex-start; transition: transform .2s ease; }
   .contact a:hover { transform: translateX(3px); }
@@ -245,10 +262,9 @@
   .js .reveal.in { opacity: 1; transform: none; }
   .js .reveal.is-leaving { opacity: 0; transform: translateY(-8px); transition-duration: .16s; transition-delay: 0s !important; }
   .js aside > :not(.foto) { animation: rise .7s cubic-bezier(.2,.7,.2,1) backwards; }
-  .js aside > :nth-child(2) { animation-delay: .06s; }
-  .js aside > :nth-child(3), .js aside > :nth-child(4) { animation-delay: .12s; }
-  .js aside > :nth-child(5) { animation-delay: .18s; }
-  .js aside > :nth-child(6) { animation-delay: .24s; }
+  .js aside > :nth-child(n+3) { animation-delay: .08s; }
+  .js aside > :nth-child(n+7) { animation-delay: .16s; }
+  .js aside > :nth-child(n+11) { animation-delay: .24s; }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
   ::view-transition-group(lb-img) { animation-duration: .32s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
@@ -276,8 +292,8 @@
   <aside>
     <h1>Nicolás Vrancovich</h1>
     <img class="foto" src="img/foto.jpg" alt="Retrato de Nicolás Vrancovich" data-en-alt="Portrait of Nicolás Vrancovich" width="260" height="260">
-    <p class="bio" lang="es">Estudiante avanzado de la Licenciatura en Ciencia de Datos de la UNSAM, con un perfil orientado al desarrollo de productos de datos que ayuden a las personas a aprender, decidir y descubrir.</p>
-    <p class="bio" lang="en">Advanced student in the Data Science degree at UNSAM, with a profile focused on building data products that help people learn, decide and discover.</p>
+    <p class="bio lead" lang="es">Curioso y proactivo en la intersección entre datos, ingeniería, personas, producto y experimentación.</p>
+    <p class="bio lead" lang="en">Curious and proactive, working where data, engineering, people, product and experimentation meet.</p>
     <nav class="contact" aria-label="Contacto" data-en-aria="Contact">
       <span class="loc"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Buenos Aires, Argentina</span>
       <a href="https://linkedin.com/in/nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
@@ -285,6 +301,33 @@
       <a href="https://medium.com/@nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795"/></svg>Medium</a>
       <a href="mailto:nvrancovich@gmail.com"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>nvrancovich@gmail.com</a>
     </nav>
+    <ul class="jobs" aria-label="Experiencia" data-en-aria="Experience">
+      <li><img src="img/logo-intervalo.png" alt="" width="32" height="32">
+        <div><p class="org">Intervalo</p><p class="job">Product Engineer</p><p class="when"><span lang="es">abr 2026 – hoy</span><span lang="en">Apr 2026 – present</span></p></div></li>
+      <li><img src="img/logo-unsam.png" alt="" width="32" height="32">
+        <div><p class="org">UNSAM</p><p class="job"><span lang="es">Adscripto</span><span lang="en">Teaching Assistant</span></p><p class="when"><span lang="es">mar – dic 2026</span><span lang="en">Mar – Dec 2026</span></p></div></li>
+      <li><img src="img/logo-iansaura.png" alt="" width="32" height="32">
+        <div><p class="org">IanSaura.com</p><p class="job">Instructor</p><p class="when"><span lang="es">mar – ago 2026</span><span lang="en">Mar – Aug 2026</span></p></div></li>
+      <li><img src="img/logo-accenture.png" alt="" width="32" height="32">
+        <div><p class="org">Accenture</p><p class="client"><img src="img/logo-mercadolibre.png" alt="" width="16" height="16"><span lang="es">Consultor para Mercado Libre</span><span lang="en">Consultant for Mercado Libre</span></p><p class="job">Data Scientist</p><p class="when"><span lang="es">mar 2025 – mar 2026</span><span lang="en">Mar 2025 – Mar 2026</span></p><p class="job">Data Analyst</p><p class="when"><span lang="es">ene 2023 – feb 2025</span><span lang="en">Jan 2023 – Feb 2025</span></p></div></li>
+      <li><img src="img/logo-pwc.png" alt="" width="32" height="32">
+        <div><p class="org">PwC</p><p class="job">Data Analyst</p><p class="when"><span lang="es">abr – dic 2022</span><span lang="en">Apr – Dec 2022</span></p></div></li>
+    </ul>
+    <p class="bio" lang="es">Me gusta mucho leer divulgación y ciencia ficción. Me atraen las historias que imaginan otras formas de vivir y de organizarnos, las que muestran cómo pensamos y cómo decidimos.</p>
+    <p class="bio" lang="en">I love reading popular science and science fiction. I am drawn to stories that imagine other ways of living and organizing ourselves, and to those that show how we think and how we decide.</p>
+    <p class="bio" lang="es">Algunos de mis libros favoritos:</p>
+    <p class="bio" lang="en">Some of my favorite books:</p>
+    <ul class="books" aria-label="Libros" data-en-aria="Books">
+      <li><a href="https://www.google.com/search?q=libro+Designing+for+Behavior+Change%2C+Stephen+Wendel" target="_blank" rel="noopener" aria-label="Designing for Behavior Change, Stephen Wendel"><img src="img/libro-designing-for-behavior-change.jpg" alt="Designing for Behavior Change, Stephen Wendel" title="Designing for Behavior Change, Stephen Wendel" width="240" height="315" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+El+dise%C3%B1o+de+las+cosas+cotidianas%2C+Don+Norman" target="_blank" rel="noopener" aria-label="El diseño de las cosas cotidianas, Don Norman"><img src="img/libro-design-of-everyday-things.jpg" alt="El diseño de las cosas cotidianas, Don Norman" title="El diseño de las cosas cotidianas, Don Norman" width="240" height="368" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+Viajar+al+futuro%2C+Walter+Sosa+Escudero" target="_blank" rel="noopener" aria-label="Viajar al futuro, Walter Sosa Escudero"><img src="img/libro-viajar-al-futuro.jpg" alt="Viajar al futuro, Walter Sosa Escudero" title="Viajar al futuro, Walter Sosa Escudero" width="240" height="360" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+Big+data%2C+Walter+Sosa+Escudero" target="_blank" rel="noopener" aria-label="Big data, Walter Sosa Escudero"><img src="img/libro-big-data.jpg" alt="Big data, Walter Sosa Escudero" title="Big data, Walter Sosa Escudero" width="240" height="349" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+Borges%2C+big+data+y+yo%2C+Walter+Sosa+Escudero" target="_blank" rel="noopener" aria-label="Borges, big data y yo, Walter Sosa Escudero"><img src="img/libro-borges-big-data.jpg" alt="Borges, big data y yo, Walter Sosa Escudero" title="Borges, big data y yo, Walter Sosa Escudero" width="240" height="360" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+Ciencias+del+comportamiento%2C+Ailin+Tomio" target="_blank" rel="noopener" aria-label="Ciencias del comportamiento, Ailin Tomio"><img src="img/libro-ciencias-del-comportamiento.jpg" alt="Ciencias del comportamiento, Ailin Tomio" title="Ciencias del comportamiento, Ailin Tomio" width="240" height="360" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+Island%2C+Aldous+Huxley" target="_blank" rel="noopener" aria-label="Island, Aldous Huxley"><img src="img/libro-island.jpg" alt="Island, Aldous Huxley" title="Island, Aldous Huxley" width="240" height="368" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+Brave+New+World%2C+Aldous+Huxley" target="_blank" rel="noopener" aria-label="Brave New World, Aldous Huxley"><img src="img/libro-brave-new-world.jpg" alt="Brave New World, Aldous Huxley" title="Brave New World, Aldous Huxley" width="240" height="368" loading="lazy"></a></li>
+      <li><a href="https://www.google.com/search?q=libro+The+Songs+of+Distant+Earth%2C+Arthur+C.+Clarke" target="_blank" rel="noopener" aria-label="The Songs of Distant Earth, Arthur C. Clarke"><img src="img/libro-songs-of-distant-earth.jpg" alt="The Songs of Distant Earth, Arthur C. Clarke" title="The Songs of Distant Earth, Arthur C. Clarke" width="240" height="385" loading="lazy"></a></li>
+    </ul>
   </aside>
 
   <main>
@@ -765,6 +808,15 @@
     });
     set(root.lang === 'en' ? 'en' : 'es', false);
   })();
+</script>
+<script>
+(function () {
+  var aside = document.querySelector('aside');
+  function fit() { aside.style.top = Math.min(48, window.innerHeight - aside.offsetHeight - 24) + 'px'; }
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(aside);
+  fit();
+})();
 </script>
 </body>
 </html>
