@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicolás Vrancovich</title>
 <meta name="description" content="Portafolio de Nicolás Vrancovich: proyectos, docencia y artículos de ciencia de datos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nvranco.github.io/">
+<meta property="og:title" content="Nicolás Vrancovich">
+<meta property="og:description" content="Portafolio de Nicolás Vrancovich: proyectos, docencia y artículos de ciencia de datos.">
+<meta property="og:image" content="https://nvranco.github.io/img/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon-bandera-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="img/favicon-bandera-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="img/favicon-bandera-180.png">
@@ -278,11 +286,72 @@
     .js .reveal { opacity: 1; transform: none; }
   }
 
+  /* Experiencias que llevan a su tarjeta */
+  .jobs li.go { cursor: pointer; }
+  .jobs li.go .org a { color: inherit; }
+  .jobs li.go .org a::after { content: " \2192"; color: var(--accent); display: inline-block; transition: transform .2s ease; }
+  .jobs li.go:hover .org a::after { transform: translateX(3px); }
+  article[id] { scroll-margin-top: 16px; }
+  article.hit h2 { animation: hit 1.6s ease-out; }
+  @keyframes hit { 0%, 40% { color: var(--accent); } }
+
+  /* Celular */
+  .mnav, .mbar, .msec, .contact .short, .more { display: none; }
+
   @media (max-width: 760px) {
-    :root { --rail: 22px; }
-    .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
-    aside { position: static; }
-    aside img.foto { max-width: 160px; }
+    :root { --rail: 22px; --ctl-h: 40px; }
+    .layout { display: flex; flex-direction: column; gap: 0; padding: 24px 16px 56px; max-width: 560px; }
+    aside { display: contents; }
+    .contact .prefs { grid-column: 1 / -1; justify-self: center; margin: 0 0 8px; }
+    .lang button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .lang button { padding: 5px 9px; }
+    aside img.foto { order: 1; width: 96px; height: 96px; max-width: 96px; border-radius: 50%; margin: 0 auto 10px; }
+    aside h1 { order: 2; text-align: center; font-size: 1.35rem; margin: 0 0 6px; }
+    aside .bio.lead { order: 3; text-align: center; text-wrap: balance; font-size: 1rem; margin: 0 0 14px; }
+    nav.contact { order: 4; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 20px; }
+    .contact .loc { grid-column: 1 / -1; justify-content: center; margin: 0 0 6px; }
+    .contact a { flex-direction: column; justify-content: center; gap: 4px; align-self: stretch; min-height: 56px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 0.76rem; }
+    .contact a:hover { transform: none; text-decoration: none; }
+    .contact a svg { width: 20px; height: 20px; }
+    .contact .full { display: none; }
+    .contact .short { display: inline; }
+
+    .mnav { order: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+    .mnav button, .mbar button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--text); -webkit-tap-highlight-color: transparent; transition: transform .12s ease, background .2s, color .2s; }
+    .mnav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 68px; border-radius: 12px; font-size: 0.84rem; }
+    .mnav button:active, .mbar button:active, .contact a:active, .books a:active { transform: scale(.95); }
+    .mnav button[aria-pressed="true"], .mbar button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .mbar { display: flex; position: fixed; z-index: 50; top: 0; left: 0; right: 0; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: calc(8px + env(safe-area-inset-top)) 16px 8px; background: var(--bg); border-bottom: 1px solid var(--line); transform: translateY(-110%); visibility: hidden; transition: transform .25s ease, visibility .25s; }
+    .mbar.on { transform: none; visibility: visible; }
+    .mbar button { flex: 1 0 auto; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 10px; font-size: 0.85rem; }
+
+    main { order: 6; scroll-margin-top: 58px; }
+    article[id] { scroll-margin-top: 66px; }
+    .topbar { display: none; }
+    main .year:first-of-type { margin-top: 20px; }
+    .msec { display: block; scroll-margin-top: 66px; font-size: 1.3rem; margin: 40px 0 16px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .msec.work { order: 7; }
+    .jobs { order: 8; max-width: none; margin: 0; }
+    .jobs li { gap: 14px; }
+    .jobs li > img { width: 40px; height: 40px; }
+    .jobs li:not(:last-child)::before { left: 20px; top: 44px; }
+    .jobs p { font-size: 0.9rem; }
+    .jobs .org { font-size: 1rem; }
+    .jobs .when { font-size: 0.82rem; }
+    .msec.read { order: 9; }
+    aside .bio:not(.lead) { order: 10; }
+    .books { order: 11; max-width: none; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4px 0 0; }
+
+    .links a { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .links a:hover { background-size: 0 1px; }
+    .links { gap: 8px; }
+    article:not(.open) p.extra { display: none; }
+    .more { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin: -4px 0 6px; padding: 0; font: inherit; font-size: 0.92rem; font-weight: 600; color: var(--accent); background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .more::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+    article.open .more::after { transform: translateY(2px) rotate(225deg); }
+    .carousel--phone img { width: 78%; height: auto; }
+    .carousel--wide { align-items: center; }
+    .carousel--wide img { width: 90%; height: auto; }
   }
 </style>
 </head>
@@ -299,20 +368,22 @@
       <a href="https://linkedin.com/in/nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
       <a href="https://github.com/nvranco"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg>GitHub</a>
       <a href="https://medium.com/@nvrancovich"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8m4.95 0c0 2.34-1.01 4.236-2.256 4.236S9.463 10.339 9.463 8c0-2.34 1.01-4.236 2.256-4.236S13.975 5.661 13.975 8M16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795"/></svg>Medium</a>
-      <a href="mailto:nvrancovich@gmail.com"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg>nvrancovich@gmail.com</a>
+      <a href="mailto:nvrancovich@gmail.com"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg><span class="full">nvrancovich@gmail.com</span><span class="short">Email</span></a>
     </nav>
+    <h2 class="msec work"><span lang="es">Experiencia</span><span lang="en">Work</span></h2>
     <ul class="jobs" aria-label="Experiencia" data-en-aria="Experience">
       <li><img src="img/logo-intervalo.png" alt="" width="32" height="32">
-        <div><p class="org">Intervalo</p><p class="job">Product Engineer</p><p class="when"><span lang="es">abr 2026 – hoy</span><span lang="en">Apr 2026 – present</span></p></div></li>
+        <div><p class="org"><a href="#exp-intervalo">Intervalo</a></p><p class="job">Product Engineer</p><p class="when"><span lang="es">abr 2026 – hoy</span><span lang="en">Apr 2026 – present</span></p></div></li>
       <li><img src="img/logo-unsam.png" alt="" width="32" height="32">
-        <div><p class="org">UNSAM</p><p class="job"><span lang="es">Adscripto</span><span lang="en">Teaching Assistant</span></p><p class="when"><span lang="es">mar – dic 2026</span><span lang="en">Mar – Dec 2026</span></p></div></li>
+        <div><p class="org"><a href="#exp-unsam">UNSAM</a></p><p class="job"><span lang="es">Adscripto</span><span lang="en">Teaching Assistant</span></p><p class="when"><span lang="es">mar – dic 2026</span><span lang="en">Mar – Dec 2026</span></p></div></li>
       <li><img src="img/logo-iansaura.png" alt="" width="32" height="32">
-        <div><p class="org">IanSaura.com</p><p class="job">Instructor</p><p class="when"><span lang="es">mar – ago 2026</span><span lang="en">Mar – Aug 2026</span></p></div></li>
+        <div><p class="org"><a href="#exp-iansaura">IanSaura.com</a></p><p class="job">Instructor</p><p class="when"><span lang="es">mar – ago 2026</span><span lang="en">Mar – Aug 2026</span></p></div></li>
       <li><img src="img/logo-accenture.png" alt="" width="32" height="32">
         <div><p class="org">Accenture</p><p class="client"><img src="img/logo-mercadolibre.png" alt="" width="16" height="16"><span lang="es">Consultor para Mercado Libre</span><span lang="en">Consultant for Mercado Libre</span></p><p class="job">Data Scientist</p><p class="when"><span lang="es">mar 2025 – mar 2026</span><span lang="en">Mar 2025 – Mar 2026</span></p><p class="job">Data Analyst</p><p class="when"><span lang="es">ene 2023 – feb 2025</span><span lang="en">Jan 2023 – Feb 2025</span></p></div></li>
       <li><img src="img/logo-pwc.png" alt="" width="32" height="32">
         <div><p class="org">PwC</p><p class="job">Data Analyst</p><p class="when"><span lang="es">abr – dic 2022</span><span lang="en">Apr – Dec 2022</span></p></div></li>
     </ul>
+    <h2 class="msec read"><span lang="es">Libros</span><span lang="en">Books</span></h2>
     <p class="bio" lang="es">Me gusta mucho leer divulgación y ciencia ficción. Me atraen las historias que imaginan otras formas de vivir y de organizarnos, las que muestran cómo pensamos y cómo decidimos.</p>
     <p class="bio" lang="en">I love reading popular science and science fiction. I am drawn to stories that imagine other ways of living and organizing ourselves, and to those that show how we think and how we decide.</p>
     <p class="bio" lang="es">Algunos de mis libros favoritos:</p>
@@ -332,6 +403,15 @@
       <li><a href="https://www.google.com/search?q=libro+The+Songs+of+Distant+Earth%2C+Arthur+C.+Clarke" target="_blank" rel="noopener" aria-label="The Songs of Distant Earth, Arthur C. Clarke"><img src="img/libro-songs-of-distant-earth.jpg" alt="The Songs of Distant Earth, Arthur C. Clarke" title="The Songs of Distant Earth, Arthur C. Clarke" width="240" height="385" loading="lazy"></a></li>
     </ul>
   </aside>
+
+  <nav class="mnav" aria-label="Secciones" data-en-aria="Sections">
+    <button type="button" data-go="all" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><span><span lang="es">Todo</span><span lang="en">All</span></span></button>
+    <button type="button" data-go="work" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span><span lang="es">Experiencia</span><span lang="en">Work</span></span></button>
+    <button type="button" data-go="books" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span><span lang="es">Libros</span><span lang="en">Books</span></span></button>
+    <button type="button" data-go="proyecto" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span><span lang="es">Proyectos</span><span lang="en">Projects</span></span></button>
+    <button type="button" data-go="docencia" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span><span lang="es">Docencia</span><span lang="en">Teaching</span></span></button>
+    <button type="button" data-go="articulo" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span><span lang="es">Artículos</span><span lang="en">Articles</span></span></button>
+  </nav>
 
   <main>
     <div class="tl" aria-hidden="true"><i></i></div>
@@ -353,7 +433,7 @@
 
     <div class="year reveal">2026</div>
 
-    <article class="reveal" data-type="proyecto">
+    <article id="exp-intervalo" class="reveal" data-type="proyecto">
       <div class="meta"><span lang="es">Proyecto</span><span lang="en">Project</span><span>2026</span></div>
       <h2 lang="es">Intervalo</h2>
       <h2 lang="en">Intervalo</h2>
@@ -428,7 +508,7 @@
       </div>
     </article>
 
-    <article class="reveal" data-type="docencia">
+    <article id="exp-iansaura" class="reveal" data-type="docencia">
       <div class="meta"><span lang="es">Docencia</span><span lang="en">Teaching</span><span>2026</span></div>
       <h2 lang="es">Instructor en IanSaura.com</h2>
       <h2 lang="en">Instructor at IanSaura.com</h2>
@@ -443,7 +523,7 @@
       </div>
     </article>
 
-    <article class="reveal" data-type="docencia">
+    <article id="exp-unsam" class="reveal" data-type="docencia">
       <div class="meta"><span lang="es">Docencia</span><span lang="en">Teaching</span><span>2026</span></div>
       <h2 lang="es">Adscripto en Análisis Matemático II, UNSAM</h2>
       <h2 lang="en">Teaching Assistant in Mathematical Analysis II, UNSAM</h2>
@@ -819,6 +899,107 @@
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(aside);
   fit();
+})();
+</script>
+<script>
+(function () {
+  var layout = document.querySelector('.layout');
+  var nav = document.querySelector('.mnav');
+  var prefs = document.querySelector('.prefs');
+  var topbar = document.querySelector('.topbar');
+  var main = document.querySelector('main');
+  var work = document.querySelector('.msec.work');
+  var read = document.querySelector('.msec.read');
+  var mq = window.matchMedia('(max-width: 760px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var bar = nav.cloneNode(true);
+  bar.className = 'mbar';
+  document.body.appendChild(bar);
+  var buttons = document.querySelectorAll('.mnav button, .mbar button');
+  var filter = 'all', current = '';
+
+  function place() {
+    if (mq.matches) { var loc = document.querySelector('.contact .loc'); loc.parentNode.insertBefore(prefs, loc.nextSibling); }
+    else topbar.appendChild(prefs);
+  }
+  function spy() {
+    if (!mq.matches) return;
+    bar.classList.toggle('on', nav.getBoundingClientRect().bottom < 0);
+    var line = innerHeight * 0.4, key = filter;
+    var end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    if (end || read.getBoundingClientRect().top < line) key = 'books';
+    else if (work.getBoundingClientRect().top < line) key = 'work';
+    if (key === current) return;
+    current = key;
+    buttons.forEach(function (b) {
+      var on = b.dataset.go === key;
+      b.setAttribute('aria-pressed', String(on));
+      if (on && b.parentNode === bar) bar.scrollTo({ left: b.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  }
+  function go(key) {
+    var target = key === 'work' ? work : key === 'books' ? read : main;
+    if (target === main) {
+      filter = key;
+      document.querySelector('.filters button[data-filter="' + key + '"]').click();
+    }
+    setTimeout(function () {
+      target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+      spy();
+    }, target === main ? 200 : 0);
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.go); }); });
+  document.querySelectorAll('.jobs a[href^="#exp-"]').forEach(function (link) {
+    var row = link.closest('li');
+    var card = document.querySelector(link.getAttribute('href'));
+    row.classList.add('go');
+    row.addEventListener('click', function (e) {
+      e.preventDefault();
+      var wait = 0;
+      if (card.hidden || card.classList.contains('is-leaving')) {
+        filter = 'all'; wait = 200;
+        document.querySelector('.filters button[data-filter="all"]').click();
+      }
+      setTimeout(function () {
+        card.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        card.classList.remove('hit'); void card.offsetWidth; card.classList.add('hit');
+      }, wait);
+    });
+  });
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+  if (mq.addEventListener) mq.addEventListener('change', place);
+  place();
+  spy();
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll('article').forEach(function (card) {
+    var extra = [];
+    ['es', 'en'].forEach(function (lang) {
+      extra = extra.concat(Array.prototype.slice.call(card.querySelectorAll(':scope > p[lang="' + lang + '"]'), 1));
+    });
+    if (!extra.length) return;
+    extra.forEach(function (p) { p.classList.add('extra'); });
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more';
+    function label(open) {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.innerHTML = open
+        ? '<span lang="es">Leer menos</span><span lang="en">Read less</span>'
+        : '<span lang="es">Leer más</span><span lang="en">Read more</span>';
+    }
+    label(false);
+    var last = extra[extra.length - 1];
+    last.parentNode.insertBefore(btn, last.nextSibling);
+    btn.addEventListener('click', function () {
+      var open = card.classList.toggle('open');
+      label(open);
+      if (!open && card.getBoundingClientRect().top < 58) card.scrollIntoView({ block: 'start' });
+    });
+  });
 })();
 </script>
 </body>
