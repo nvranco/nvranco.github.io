@@ -213,6 +213,10 @@
   @media (hover: hover) { .carousel img:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0, 0, 0, .18); } }
   .carousel--wide img { width: auto; height: 300px; }
   .carousel--phone img { width: auto; height: 480px; }
+  .reel { position: relative; flex: 0 0 auto; align-self: center; width: 270px; aspect-ratio: 9 / 16; scroll-snap-align: start; border-radius: 6px; overflow: hidden; background: #000; }
+  .reel video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+  .reel-sound { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; color: #fff; cursor: pointer; background: rgba(20, 23, 26, .65); border: 1px solid rgba(255, 255, 255, .28); }
+  .reel-sound[aria-pressed="false"] .on, .reel-sound[aria-pressed="true"] .off { display: none; }
   .car-wrap { position: relative; }
   .car-wrap .carousel { scrollbar-width: none; scroll-behavior: smooth; }
   .car-wrap .carousel::-webkit-scrollbar { display: none; }
@@ -350,6 +354,7 @@
     .more::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
     article.open .more::after { transform: translateY(2px) rotate(225deg); }
     .carousel--phone img { width: 78%; height: auto; }
+    .reel { width: 78%; }
     .carousel--wide { align-items: center; }
     .carousel--wide img { width: 90%; height: auto; }
   }
@@ -384,8 +389,8 @@
         <div><p class="org">PwC</p><p class="job">Data Analyst</p><p class="when"><span lang="es">abr – dic 2022</span><span lang="en">Apr – Dec 2022</span></p></div></li>
     </ul>
     <h2 class="msec read"><span lang="es">Libros</span><span lang="en">Books</span></h2>
-    <p class="bio" lang="es">Me gusta mucho leer divulgación y ciencia ficción. Me atraen las historias que imaginan otras formas de vivir y de organizarnos, las que muestran cómo pensamos y cómo decidimos.</p>
-    <p class="bio" lang="en">I love reading popular science and science fiction. I am drawn to stories that imagine other ways of living and organizing ourselves, and to those that show how we think and how we decide.</p>
+    <p class="bio" lang="es">Me atraen las historias que imaginan otras formas de vivir y de organizarnos, las que muestran cómo pensamos y cómo decidimos.</p>
+    <p class="bio" lang="en">I am drawn to stories that imagine other ways of living and organizing ourselves, and to those that show how we think and how we decide.</p>
     <p class="bio" lang="es">Algunos de mis libros favoritos:</p>
     <p class="bio" lang="en">Some of my favorite books:</p>
     <ul class="books" aria-label="Libros" data-en-aria="Books">
@@ -499,8 +504,17 @@
       <p lang="en">I focused on user experience: I designed each screen for a mechanic short on time, so that logging a job takes few taps and the customer understands their history without explanation.</p>
       <div class="links">
         <a href="https://motosystem.ar">Demo</a>
+        <a href="https://www.instagram.com/slatv_/reel/DhJG5_pBcgF/" lang="es">Reel de SLA TV</a>
+        <a href="https://www.instagram.com/slatv_/reel/DhJG5_pBcgF/" lang="en">SLA TV reel</a>
       </div>
       <div class="carousel carousel--phone" role="region" aria-label="Capturas de MotoSystem (deslizá para ver más)" data-en-aria="MotoSystem screenshots (swipe for more)" tabindex="0">
+        <div class="reel">
+          <video src="img/motosystem-reel.mp4" poster="img/motosystem-reel.jpg" width="720" height="1280" muted loop playsinline preload="none" tabindex="0" aria-label="Reel de SLA TV sobre MotoSystem, con subtítulos" data-en-aria="SLA TV reel about MotoSystem, in Spanish with captions"></video>
+          <button type="button" class="reel-sound" aria-pressed="false" aria-label="Sonido" data-en-aria="Sound">
+            <svg class="off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+            <svg class="on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
         <img src="img/motosystem-1-motos.png" width="390" height="767" loading="lazy" alt="Lista de motos del taller en MotoSystem, cada una con su foto, su cliente, su patente y su último trabajo" data-en-alt="List of the workshop's motorcycles in MotoSystem, each with its photo, customer, license plate and latest job">
         <img src="img/motosystem-2-trabajo.png" width="390" height="767" loading="lazy" alt="Un trabajo en MotoSystem con su título, fechas de ingreso y finalizado, kilometraje y próximo service" data-en-alt="A job in MotoSystem with its title, check-in and completion dates, mileage and next service">
         <img src="img/motosystem-3-historial.png" width="390" height="767" loading="lazy" alt="Historial de una moto visto por su dueño, con foto, botón para descargar el PDF y los trabajos en orden" data-en-alt="A motorcycle's history as seen by its owner, with photo, a button to download the PDF and the jobs in order">
@@ -763,12 +777,12 @@
       var prev = mk('prev', 'Imagen anterior', ICON_L);
       var next = mk('next', 'Imagen siguiente', ICON_R);
       function step(dir) {
-        var first = c.querySelector('img');
+        var first = c.firstElementChild;
         c.scrollBy({ left: dir * (first.getBoundingClientRect().width + 12), behavior: 'smooth' });
       }
       prev.addEventListener('click', function () { step(-1); });
       next.addEventListener('click', function () { step(1); });
-      var pics = c.querySelectorAll('img');
+      var pics = Array.prototype.slice.call(c.children);
       var dots = document.createElement('div');
       dots.className = 'car-dots';
       var dotEls = [];
@@ -798,6 +812,33 @@
       window.addEventListener('resize', update);
       c.querySelectorAll('img').forEach(function (i) { i.addEventListener('load', update); });
       update();
+    });
+  })();
+
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('.reel').forEach(function (reel) {
+      var v = reel.querySelector('video');
+      var btn = reel.querySelector('.reel-sound');
+      var stopped = reduce, visible = false;
+      v.muted = true;
+      function play() { var p = v.play(); if (p) p.catch(function () {}); }
+      function toggle() { stopped = !v.paused; if (stopped) v.pause(); else play(); }
+      v.addEventListener('click', toggle);
+      v.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+      });
+      btn.addEventListener('click', function () {
+        v.muted = !v.muted;
+        btn.setAttribute('aria-pressed', String(!v.muted));
+        if (!v.muted) { v.currentTime = 0; stopped = false; play(); }
+      });
+      if (!('IntersectionObserver' in window)) return;
+      new IntersectionObserver(function (entries) {
+        visible = entries[entries.length - 1].intersectionRatio >= 0.5;
+        if (!visible) v.pause();
+        else if (!stopped) play();
+      }, { threshold: [0, 0.5] }).observe(reel);
     });
   })();
 
