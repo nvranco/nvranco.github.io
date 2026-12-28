@@ -261,7 +261,9 @@
   .lb img.swap { animation: lbswap .22s ease; }
   @keyframes lbswap { from { opacity: 0; transform: scale(.98); } }
   .lb img { max-width: min(94vw, 1200px); max-height: 86vh; width: auto; height: auto; border-radius: 6px; box-shadow: 0 8px 40px rgba(0,0,0,.5); }
-  .lb-btn { position: absolute; width: 46px; height: 46px; }
+  .lb-btn { position: absolute; z-index: 2; width: 46px; height: 46px; }
+  .lb { touch-action: pinch-zoom; overscroll-behavior: contain; }
+  .lb.zoomed { touch-action: auto; }
   .lb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .lb-btn[hidden] { display: none; }
   .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
@@ -356,6 +358,8 @@
     .carousel--phone img { width: 78%; height: auto; }
     .reel { width: 78%; }
     .carousel--wide { align-items: center; }
+    /* deja libre la franja del botón de cerrar y del contador */
+    .lb img { max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); }
     .carousel--wide img { width: 90%; height: auto; }
   }
 </style>
@@ -858,6 +862,7 @@
     }
     function open(imgs, i, from) {
       gallery = imgs; idx = i; opener = from;
+      history.pushState({ lb: true }, '');
       var thumb = imgs[i];
       thumb.style.viewTransitionName = 'lb-img';
       window.__vt('lb', function () {
@@ -869,11 +874,18 @@
         return big.decode ? big.decode().catch(function () {}) : null;
       });
     }
+    var leaving = false;
+    function requestClose() {
+      if (leaving) return;
+      if (history.state && history.state.lb) { leaving = true; history.back(); }
+      else close();
+    }
     function close() {
       var thumb = gallery[idx], c = thumb.parentNode;
       c.scrollTo({ left: thumb.offsetLeft - c.offsetLeft, behavior: 'instant' });
       window.__vt('lb', function () {
         big.style.viewTransitionName = '';
+        drag(0, 0);
         thumb.style.viewTransitionName = 'lb-img';
         lb.hidden = true; big.removeAttribute('src');
         document.body.style.overflow = '';
@@ -892,11 +904,51 @@
     });
     prev.addEventListener('click', function () { go(-1); });
     next.addEventListener('click', function () { go(1); });
-    lb.querySelector('.lb-close').addEventListener('click', close);
-    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    lb.querySelector('.lb-close').addEventListener('click', requestClose);
+    lb.addEventListener('click', function (e) { if (e.target === lb) requestClose(); });
+    /* botón o gesto "atrás" del celular */
+    window.addEventListener('popstate', function () { leaving = false; if (!lb.hidden) close(); });
+
+    /* deslizar: abajo cierra, a los costados cambia de imagen */
+    var start = null, axis = '';
+    function zoomed() { return !!window.visualViewport && window.visualViewport.scale > 1.01; }
+    function drag(x, y) {
+      var moved = x || y;
+      big.style.transform = moved ? 'translate(' + x + 'px,' + y + 'px) scale(' + (1 - Math.min(y / 1200, .15)) + ')' : '';
+      lb.style.backgroundColor = y ? 'rgba(10, 12, 14, ' + .55 * (1 - Math.min(y / 400, 1)) + ')' : '';
+    }
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { lb.classList.toggle('zoomed', zoomed()); });
+    lb.addEventListener('touchstart', function (e) {
+      axis = '';
+      start = e.touches.length === 1 && !zoomed() && !e.target.closest('button')
+        ? { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp } : null;
+      if (!start) drag(0, 0);
+    }, { passive: true });
+    lb.addEventListener('touchmove', function (e) {
+      if (!start || e.touches.length !== 1) { start = null; drag(0, 0); return; }
+      var dx = e.touches[0].clientX - start.x, dy = e.touches[0].clientY - start.y;
+      if (!axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+        big.classList.remove('swap');
+      }
+      if (axis === 'y') drag(0, Math.max(dy, 0));
+      else if (gallery.length > 1) drag(dx, 0);
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (!start || !axis) return;
+      var t = e.changedTouches[0];
+      var d = axis === 'y' ? t.clientY - start.y : t.clientX - start.x;
+      var fast = Math.abs(d) > 30 && Math.abs(d) / Math.max(e.timeStamp - start.t, 1) > .5;
+      start = null;
+      if (axis === 'y' && d > 0 && (d > 90 || fast)) { requestClose(); return; }
+      drag(0, 0);
+      if (axis === 'x' && gallery.length > 1 && (Math.abs(d) > 60 || fast)) go(d < 0 ? 1 : -1);
+    });
+    lb.addEventListener('touchcancel', function () { start = null; drag(0, 0); });
     document.addEventListener('keydown', function (e) {
       if (lb.hidden) return;
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape') requestClose();
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === 'ArrowRight') go(1);
     });
